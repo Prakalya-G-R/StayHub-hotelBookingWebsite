@@ -113,6 +113,10 @@ let hotelsToDisplay = sortedHotels;
 if (city) {
     hotelsToDisplay = sortedHotels.filter(hotel => hotel.city.toLocaleLowerCase() === city.toLocaleLowerCase());
 }
+const excludeId = params.get("exclude");
+if (excludeId) {
+    hotelsToDisplay = hotelsToDisplay.filter(hotel => hotel.id != excludeId);
+}
 
 let currentHotels = [...hotelsToDisplay];
 
@@ -256,25 +260,23 @@ resetButton.addEventListener("click", ()=>{
 })
 
 
-document.querySelectorAll(".hotel-card").forEach(card=>{
-    card.addEventListener("click" , (e)=>{
-        e.preventDefault();
+document.getElementById("hotel-list").addEventListener("click", (e) => {
+    const card = e.target.closest(".hotel-card");
+    if (!card) return;
 
-    const destination=card.querySelector(".hotel-name").textContent.trim();
-    const checkin=document.getElementById("checkin").value;
-    const checkout=document.getElementById("checkout").value;
-    const guests=document.getElementById("guests").value;
-    const rooms=document.getElementById("rooms").value;
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+    const guests = document.getElementById("guests").value;
+    const rooms = document.getElementById("rooms").value;
     const id = card.dataset.id;
 
-        
+    const clickedHotel = hotels.find(h => h.id == id);
+    const city = clickedHotel.city;
 
-    const params=new URLSearchParams({
-        city: destination,
+    const params = new URLSearchParams({
+        city,
         id,
-        checkin, checkout, guests, rooms 
+        checkin, checkout, guests, rooms
     });
-    window.location.href=`hotel_details.html?${params.toString()}`;
-        
-    });
+    window.location.href = `hotel_details.html?${params.toString()}`;
 });

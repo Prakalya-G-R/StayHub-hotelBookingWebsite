@@ -243,14 +243,74 @@
             </div>
             <div class="btns">
             <button class="back-btn">Back</button>
-            <button class="next-btn">Continue</button>
+            <button class="next-btn" id="pay-btn">Pay <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-indian-rupee preview-icon"><path d="m14 20-8-8h4c5.333 0 5.333-8 0-8"/><path d="M6 4h12"/><path d="M6 8h12"/></svg><span id="payment-price"></span></button>
             </div>
         </section>
         <!-- Step 3 -->
         <section class="step-content" id="confirm">
-            <!-- Booking Success -->
-            <button class="back-btn">Back</button>
-        </section>
+            <div id="confirm-loading">
+                <div class="spinner"></div>
+                <h2 id="confirm-loading-text">
+                    <span>Paying</span>
+                    <div id="payment-last">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-indian-rupee preview-icon"><path d="m14 20-8-8h4c5.333 0 5.333-8 0-8"/><path d="M6 4h12"/><path d="M6 8h12"/></svg>
+                        <span id="confirm-loading-price"></span>
+                    </div>
+                </h2>
+                <p class="confirm-sub">Processing your payment securely...</p>
+                <p class="confirm-sub small">Please do not refresh or go back</p>
+            </div>
+            <div id="confirm-success" style="display:none">
+                <div id="confetti-box"></div>
+                <div class="confirm-layout">
+                    <div class="confirm-left">
+                        <div class="success-tick"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check preview-icon"><path d="M20 6 9 17l-5-5"/></svg></div>
+                        <h2>Your stay is confirmed!</h2>
+                        <p class="confirm-sub">We've sent the details to <span id="confirm-email">email</span></p>
+                        <hr>
+                        <div class="confirm-booking-id-box">
+                            <div class="booking-id-box">
+                                <p class="small-label">Booking ID</p>
+                                <b id="confirm-booking-id">COVE-...</b>
+                            </div>
+                        <button type="button" id="copy-booking-id"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy</button>
+                        </div>
+
+                        <div class="confirm-split">
+                        <div class="guest-and-payment">
+                        <h3>Guest and payment</h3>
+                        <div class="confirm-details">
+                            <p><span>Guest name</span> <b id="confirm-guest-name">Guest</b></p>
+                            <p><span>Phone</span> <b id="confirm-phone">Phone</b></p>
+                            <p><span>Paid with</span> <b id="confirm-paid-with">Card</b></p>
+                        </div>
+
+                        <hr>
+
+                        <div class="amount-row"><span>Amount paid</span> <div class="confirm-amount"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-indian-rupee preview-icon"><path d="m14 20-8-8h4c5.333 0 5.333-8 0-8"/><path d="M6 4h12"/><path d="M6 8h12"/></svg><b id="confirm-amount-paid">₹...</b></div></div>
+                        </div>
+
+                        <div class="what-next">
+                        <h3>What's next</h3>
+                        <div class="whats-next">
+                            <div class="valid-id-note whats-next-note"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-text preview-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><p>Bring a valid photo ID for every guest. It should match the name on this booking.</p></div>
+                            <div class="checking-details-note whats-next-note"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p>Check-in opens at 2:00 PM on <span id="confirm-checkin-text">Check-in</span>. Check-out is by 11:00 AM on <span id="confirm-checkout-text">Check-out</span>.</p></div>
+                            <div class="needa-change-note whats-next-note"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-pen preview-icon"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg><p>Need to change something? Manage or cancel this stay anytime from My Bookings.</p></div>
+                        </div>
+                        </div>
+                        </div>
+
+                        <div class="confirm-btns">
+                            <button class="confirm-blue" id="view-bookings-btn">View my bookings</button>
+                            <button class="confirm-download" id="download-receipt-btn">Download receipt</button>
+                            <button class="confirm-home" id="go-to-home">Go to home</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>  
         </div>
 
         <aside class="booking-right">
@@ -312,7 +372,7 @@
                     <div class="concern-card">
                         <div class="concern-head">
                             <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-alert preview-icon"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></span>
-                            <p id="concern-head-txt">Things to consider before booking</p>
+                            <p id="concern-head-txt">Things you should check</p>
                         </div>
 
                         <div class="analysis-point">
@@ -411,7 +471,7 @@
                 </button>
 
                 <button type="button" id="continue-booking">
-                    Continue booking
+                    Confirm Payment
                 </button>
 
             </footer>

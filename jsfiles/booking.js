@@ -1,6 +1,7 @@
 const toggle=document.querySelector(".nav-toggle");
 const menu=document.querySelector(".nav-menu");
 const close=document.querySelector(".menu-close");
+let finalPrice = 0;
 
 toggle.addEventListener("click", ()=>{
     menu.classList.add("active");
@@ -51,7 +52,9 @@ if(hotel){
     const fee=299;
     const taxfee= tax+fee;
     const discount = Math.round(total * 0.05);
-    const finalPrice = total + taxfee - discount;
+    finalPrice = total + taxfee - discount;
+
+    document.getElementById("payment-price").textContent += `${finalPrice.toLocaleString("en-IN")}`;
 
 bookingSummary.innerHTML = `
     <div class="selected-room-content">
@@ -159,21 +162,35 @@ function prevStep(){
     contents[current].classList.add("active");
 }
 
+let guestName = "";
+let guestPhone = "";
+let guestEmail = "";
+let paymentMethod = "";
+
 document.querySelectorAll(".next-btn").forEach(btn => {
     btn.addEventListener("click", () => {
 
         if(current === 0){
             const form = document.querySelector(".guest-form");
-
             if(!form.reportValidity()) return;
+            guestName = document.getElementById("first-name").value;
+            guestName += " ";
+            guestName += document.getElementById("last-name").value;
+            guestPhone = document.getElementById("phone").value;
+            guestEmail = document.getElementById("email").value;
         }
 
         if(current === 1){
-            const card = document.getElementById("card");
-            const upi = document.getElementById("upi");
-            const netbanking=document.getElementById("netbanking");
+            const activePanel = document.querySelector(".payment-panel.active");
+            if(!activePanel.reportValidity()) return;
 
-            if(!card.reportValidity() && !upi.reportValidity() && !netbanking.reportValidity()) return;
+            const activeMethod = document.querySelector(".method.active");
+            paymentMethod = activeMethod.textContent.trim();
+
+            document.getElementById("hotel-name").textContent = hotel.name;
+            document.getElementById("room-type").textContent = room;
+            document.getElementById("travel-dates").textContent = `${formattedCheckIn} - ${formattedCheckOut}`;
+            document.getElementById("total-price").textContent = `₹${finalPrice.toLocaleString("en-IN")}`;
 
             document.querySelector(".modal-overlay").style.display = "flex";
             return;
@@ -200,3 +217,145 @@ methods.forEach(method =>{
         document.getElementById(method.dataset.target).classList.add("active");
     });
 });
+
+//AI Travel Regret Preventor buttons
+
+document.getElementById("close-popup").addEventListener("click", ()=>{
+    document.querySelector(".modal-overlay").style.display ="none";
+});
+
+document.getElementById("show-better-matches").addEventListener("click", ()=>{
+    document.querySelector(".modal-overlay").style.display = "none";
+
+    window.location.href = `hotels.html?city=${hotel.city}&checkin=${checkin}&checkout=${checkout}&guests=${guests}&rooms=${rooms}&exclude=${id}`;
+})
+
+document.getElementById("continue-booking").addEventListener("click", ()=>{
+    document.querySelector(".modal-overlay").style.display="none";
+    nextStep();
+
+    const loading = document.getElementById("confirm-loading");
+    const success = document.getElementById("confirm-success");
+
+    loading.style.display = "flex";
+    success.style.display = "none";
+
+    document.getElementById("confirm-loading-price").textContent = `${finalPrice.toLocaleString("en-IN")}`;
+    
+
+    setTimeout(()=>{
+        loading.style.display = "none";
+        success.style.display = "flex";
+        launchConfetti();
+        const editBooking = document.querySelector(".edit-booking");
+        if(editBooking){
+            editBooking.classList.add("changed-edit-booking");
+            editBooking.textContent=`paid`;
+            editBooking.removeAttribute("href");
+            editBooking.style.cursor="default";
+        }
+        const confirmBookingId = document.getElementById("confirm-booking-id");
+        const coveId = generateId();
+        confirmBookingId.textContent=`${coveId}`;
+
+        document.getElementById("confirm-guest-name").textContent=`${guestName}`;
+        document.getElementById("confirm-phone").textContent = `${guestPhone}`;
+        document.getElementById("confirm-email").textContent = `${guestEmail}`;
+        if(paymentMethod.toLowerCase === "Card"){
+            const cardNumber = document.getElementById("card-number").value;
+            const last4 = cardNumber.slice(-4);                
+            document.getElementById("confirm-paid-with").textContent=`Card ending in ${last4}`;
+        }
+        else{
+            document.getElementById("confirm-paid-with").textContent=`${paymentMethod}`;
+        }
+        
+        document.getElementById("confirm-amount-paid").textContent=`${finalPrice.toLocaleString()}`;
+
+    }, 3500);
+
+    
+
+});
+
+function generateId(){
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let id = "COVE-";
+    for(let i=0;i<6;i++){
+        const randInd = Math.floor(Math.random()*chars.length);
+        id+=chars[randInd];
+    }
+    return id;
+}
+
+function launchConfetti() {
+    const box = document.getElementById("confetti-box");
+    if (!box) return;
+
+    box.innerHTML = "";
+    const colors = ["#33865E", "#2563eb", "#f59e0b", "#ec4899", "#22c55e", "#eab308"];
+
+    for (let i = 0; i < 40; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.background = colors[i % colors.length];
+        piece.style.left = (35 + Math.random() * 30) + "%";
+        const dx = (Math.random() * 220 - 110);
+        const dy = (Math.random() * -120 - 30);
+        piece.style.setProperty("--dx", dx + "px");
+        piece.style.setProperty("--dy", dy + "px");
+        box.appendChild(piece);
+    }
+
+    setTimeout(() => {
+        box.innerHTML = "";
+    }, 3500);
+}
+
+document.getElementById("download-receipt-btn").addEventListener("click", ()=>{
+    const receiptText = `
+    COVE - BOOKING RECEIPT
+    Booking ID: ${document.getElementById("confirm-booking-id").textContent}
+    Guest Name: ${guestName}
+    Phone: ${guestPhone}
+    Email: ${guestEmail}
+    Hotel: ${hotel.name}
+    City : ${hotel.city}
+    Room Type: ${room}
+    Check-In: ${formattedCheckIn}
+    Check-Out: ${formattedCheckOut}
+    Nights: ${nights}
+    Guests: ${guests}
+    Rooms: ${rooms}
+    Paid with: ${paymentMethod}
+    Amount Paid: ${finalPrice.toLocaleString("en-IN")}
+
+    Thank you for booking with COVE! We look forward to hosting you.
+    `;
+
+    const blob = new Blob([receiptText], {type: "text/plain"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `COVE_Booking_Receipt_${document.getElementById("confirm-booking-id").textContent}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+document.getElementById("go-to-home").addEventListener("click", ()=>{
+    window.location.href ="index.html";
+});
+
+document.getElementById("copy-booking-id").addEventListener("click", ()=>{
+    const bookingId = document.getElementById("confirm-booking-id").textContent;
+    const btn = document.getElementById("copy-booking-id");
+    const originalHTML = btn.innerHTML;
+
+    navigator.clipboard.writeText(bookingId).then(()=>{
+        btn.innerHTML = "Copied!";
+        setTimeout(()=>{ 
+            btn.innerHTML = originalHTML;
+        }, 1500);
+    });
+});
+

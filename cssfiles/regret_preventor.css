@@ -8,17 +8,21 @@
     background-color: rgba(0, 0, 0, 0.5);
     display: none;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     z-index: 1000;
-    overflow-y: auto;
+    overflow: hidden;
 }
 
 .regret-popup{
     background: #fff;
     width: 90%;
-    max-width: 850px;
-    border-radius: 20px;
+    max-width: 800px;
+    border-radius: 30px;
     padding: 20px;
+    max-height: 99vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .popup-header{
@@ -48,7 +52,9 @@
 }
 
 .header-icon{
-    background: #dbe4f7;
+    /*background: #dbe4f7;*/
+    color: white;
+    background: linear-gradient(135deg, #0082FB, #7B61FF 45%, #FF5280 80%, #FF8A5C);
     padding: 8px;
     border-radius: 8px;
     align-items: center;
@@ -63,10 +69,12 @@
 }
 
 .popup-content{
-    padding-top: 20px;
+    padding-top: 50px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    overflow-y: auto;
+    flex: 1;
 }
 
 #intro-head{
@@ -120,7 +128,7 @@
 .good-card{
     font-size: 13px;
     padding: 15px;
-    background: rgb(196, 231, 196);
+    background: rgb(211, 236, 211);
     border-radius: 15px;
     border: 1px solid rgb(127, 178, 127);
     width: 100%;
@@ -128,8 +136,8 @@
 
 .concern-card{
     font-size: 13px;
-    padding: 15px;  
-    background: rgb(253, 223, 166);
+    padding: 15px;
+    background: rgb(250, 234, 171);
     border-radius: 15px;
     border: 1px solid rgb(192, 144, 102);
     width: 100%;
@@ -145,6 +153,7 @@
 
 .analysis-point p{
     font-size: 13px;
+    color: #555;
 }
 
 .suitability-section h3{
@@ -200,6 +209,9 @@
     display: flex;
     margin-top: 20px;
     justify-content: space-between;
+    flex-shrink: 0;
+    padding-top: 5px;
+    background: #fff;
 }
 
 #show-better-matches{
@@ -211,6 +223,7 @@
     border: none;
     font-size: 13px;
     font-weight: 600;
+    transition: all .3s ease;
 }
 
 #continue-booking{
@@ -222,5 +235,16 @@
     border: none;
     font-size: 13px;
     font-weight: 500;
+    transition: all .3s ease;
+}
+
+#show-better-matches:hover, #continue-booking:hover{
+    opacity: 0.8;
+    cursor: pointer;
+    transform: translateY(-2px);
+}
+
+#show-better-matches:active, #continue-booking:active{
+    transform: translateY(0px);
 }
 

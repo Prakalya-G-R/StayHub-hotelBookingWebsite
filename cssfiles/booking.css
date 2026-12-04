@@ -3,6 +3,7 @@
     --border-bottom-grey: 1px solid rgb(220, 217, 217);
     --secondary-color: #2563eb;
     --grey: #ccc;
+    --pink: rgb(186, 56, 114);
 }
 
 .booking-container *,
@@ -47,6 +48,20 @@
     display: flex;
     justify-content: center;
     flex-direction: column;
+}
+
+#pay-btn svg{
+    display: flex;
+    align-items: center;
+    width: 14px;
+    height: 14px;
+    margin-left: 5px;
+}
+
+#pay-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .guest-form{
@@ -310,7 +325,8 @@ label{
     display: flex;
     justify-content: space-between;
     font-weight: 600;
-    font-size: 13px;
+    font-size: 14px;
+    align-items: center;
 }
 
 
@@ -366,8 +382,8 @@ label{
 }
 
 .stay-details svg{
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
 }
 
 .selectedHotelImg{
@@ -537,7 +553,6 @@ label{
 #dis{
     display: flex;
     align-items: center;
-    color: var(--primary-color);
     color: rgb(186, 56, 114);
     font-weight: 500;
     gap: 2px;
@@ -549,6 +564,296 @@ label{
     color: var(--primary-color);
     color: rgb(186, 56, 114);
 }
+
+#confirm.step-content.active{
+    display: block;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+#confirm-loading{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 60px 0;
+    text-align: center;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+
+.spinner{
+    width: 55px;
+    height: 55px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/*spin animation*/
+@keyframes spin{
+    to{
+        transform: rotate(360deg);
+    }
+}
+
+.success-tick{
+    width: 40px;
+    height: 40px;
+    background: rgb(82, 176, 113);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-style: bold;
+    font-size: 32px;
+    margin: 0 auto 12px;
+    animation: pop 0.4s ease;
+}
+
+.success-tick svg{
+    width: 25px;
+    height: 25px;
+}
+
+#confirm-loading-text{
+    display: flex;
+    align-items: center;
+}
+
+#payment-last{
+    margin-left: 9px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+#payment-last svg{
+    width: 25px;
+    height: 25px;
+}
+
+/*pop animation*/
+@keyframes pop{
+    0%{
+        transform: scale(0.5);
+    }
+    100%{
+        transform: scale(1);
+    }
+}
+
+#confirm-success{
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.confirm-layout{
+    display: block;
+}
+
+.confirm-left h2, .confirm-sub{
+    text-align: center;
+}
+
+.confirm-left h2{
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.confirm-sub{
+    font-size: 13px;
+    color: #464545;
+}
+
+.changed-edit-booking{
+    background: rgb(190, 243, 190);
+    color: rgb(35, 75, 35);
+    text-decoration: none;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+#confetti-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+.confetti-piece {
+    position: absolute;
+    top: 80px;
+    width: 4px;
+    height: 8px;
+    opacity: 1;
+    animation: pop 2.8s ease-in-out forwards;
+}
+@keyframes pop {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+    25% {
+        transform: translate(var(--dx), var(--dy)) rotate(120deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--dx), 100px) rotate(220deg);
+        opacity: 0;
+    }
+}
+
+.confirm-left hr{
+    margin-top: 20px;
+}
+
+.confirm-booking-id-box{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.small-label{
+    font-size: 12px;
+    color: #555;
+    font-weight: 500;
+}
+
+#confirm-booking-id{
+    font-size: 16px;
+    font-weight: 500;
+}
+
+#copy-booking-id svg{
+    width: 14px;
+    height: 14px;
+}
+
+#copy-booking-id{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #979696;
+    background: none;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.confirm-split{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px 20px;
+    gap: 30px;
+}
+
+.guest-and-payment h3, .what-next h3{
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.guest-and-payment p, .amount-row{
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.guest-and-payment span{
+    color: #515050;
+}
+
+.amount-row span{
+    color: black;
+}
+
+.confirm-details b, .whats-next{
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.confirm-amount{
+    display: flex;
+    align-items: center;
+}
+
+.confirm-amount{
+    font-weight: 300;
+    font-size: 16px;
+}
+
+.confirm-amount svg{
+    width: 16px;
+    height: 16px;
+}
+
+.whats-next-note{
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.whats-next-note svg{
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.confirm-btns{
+    display: flex;
+    justify-content: center;
+    padding: 10px 20px;
+    gap: 20px;
+}
+
+.confirm-btns button{
+    border-radius: 8px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.confirm-btns button:hover{
+    transform: translateY(-2px);
+}
+
+#view-bookings-btn{
+    background: var(--secondary-color);
+    padding: 5px 15px;
+}
+
+#download-receipt-btn{
+    background: rgb(215, 75, 138);
+    background: var(--primary-color);
+    padding: 5px 15px;
+}
+
+#go-to-home{
+    border: 1px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 5px 15px;
+}
+
+
 
 
 @media (min-width: 1200px){
@@ -566,6 +871,20 @@ label{
 
     .phone-det select{
         width: 125px;
+    }
+}
+
+@media (max-width: 992px){
+    .confirm-split{
+        grid-template-columns: 1fr;
+    }
+
+    .confirm-btns{
+        justify-content: space-between;
+    }
+
+    .confirm-btns button{
+        padding: 2px 3px;
     }
 }
 

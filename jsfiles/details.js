@@ -396,6 +396,7 @@ function renderHotelDetails() {
         updateTotal();
         if (checkfilled()) {
             const bookingParams = new URLSearchParams({
+                city: hotel.city,
                 id: hotel.id,
                 room: selectedRoom.name,
                 checkin: checkin.value,
